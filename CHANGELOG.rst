@@ -25,6 +25,18 @@ Release history
 ^^^^^^^^^^^^^^^
     ..  This extra heading level keeps the ToC from becoming unmanageably long
 
+vNext
+-----
+
+*Unreleased changes*
+
+Fixes
+~~~~~
+
+* Allowed using Python's :class:`email.headerregistry.Address` objects in address
+  fields like ``from_email`` and ``to``, matching Django's own behavior since Django
+  6.0. (Thanks to `@francoisfreitag`_ for the report and fix.)
+
 v15.3
 -----
 
@@ -2106,6 +2118,7 @@ Features
 .. _@ewingrj: https://github.com/ewingrj
 .. _@fdemmer: https://github.com/fdemmer
 .. _@Flexonze: https://github.com/Flexonze
+.. _@francoisfreitag: https://github.com/francoisfreitag
 .. _@gdvalderrama: https://github.com/gdvalderrama
 .. _@hleroy: https://github.com/hleroy
 .. _@Honza-m: https://github.com/Honza-m
