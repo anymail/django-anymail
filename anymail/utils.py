@@ -218,14 +218,18 @@ def parse_address_list(address_list, field=None):
     Note that the returned list might be longer than the address_list param,
     if any individual string contains multiple comma-separated addresses.
 
-    :param list[str]|str|None|list[None] address_list:
+    :param list[str]|list[Address]|str|None|list[None] address_list:
         the address or addresses to parse
     :param str|None field:
         optional description of the source of these addresses, for error message
     :return list[:class:`EmailAddress`]:
     :raises :exc:`AnymailInvalidAddress`:
     """
-    if isinstance(address_list, str) or is_lazy(address_list):
+    if (
+        isinstance(address_list, str)
+        or isinstance(address_list, Address)
+        or is_lazy(address_list)
+    ):
         address_list = [address_list]
 
     if address_list is None or address_list == [None]:
