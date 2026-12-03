@@ -5,6 +5,7 @@ import copy
 import pickle
 import unittest
 from email import message_from_bytes, policy
+from email.headerregistry import Address
 from email.message import EmailMessage as PyEmailMessage, Message as PyMessage, MIMEPart
 from email.mime.image import MIMEImage
 from email.mime.text import MIMEText
@@ -223,6 +224,16 @@ class ParseAddressListTests(SimpleTestCase):
 
         with self.assertRaisesMessage(AnymailInvalidAddress, "Invalid email address"):
             parse_single_address(" ")
+
+    def test_python_email_address(self):
+        parsed_list = parse_address_list(Address(addr_spec="test@example.com"))
+        [parsed] = parsed_list
+        self.assertIsInstance(parsed, EmailAddress)
+        self.assertEqual(parsed.addr_spec, "test@example.com")
+        self.assertEqual(parsed.display_name, "")
+        self.assertEqual(parsed.address, "test@example.com")
+        self.assertEqual(parsed.username, "test")
+        self.assertEqual(parsed.domain, "example.com")
 
 
 class EmailAddressTests(SimpleTestCase):
