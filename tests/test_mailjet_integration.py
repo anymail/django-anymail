@@ -31,8 +31,6 @@ ANYMAIL_TEST_MAILJET_TEMPLATE_ID = os.getenv("ANYMAIL_TEST_MAILJET_TEMPLATE_ID")
             "OPTIONS": {
                 "api_key": ANYMAIL_TEST_MAILJET_API_KEY,
                 "secret_key": ANYMAIL_TEST_MAILJET_SECRET_KEY,
-                # don't actually send mail
-                "send_defaults": {"esp_extra": {"SandboxMode": True}},
             },
         }
     }
@@ -45,9 +43,6 @@ class MailjetBackendIntegrationTests(AnymailTestMixin, SimpleTestCase):
     `ANYMAIL_TEST_MAILJET_API_KEY` and `ANYMAIL_TEST_MAILJET_SECRET_KEY` as the API key
     and API secret key, respectively, and `ANYMAIL_TEST_MAILJET_DOMAIN` as a validated
     Mailjet sending domain. If those variables are not set, these tests won't run.
-
-    These tests enable Mailjet's SandboxMode to avoid sending any email;
-    remove the esp_extra setting above if you are trying to actually send test messages.
     """
 
     def setUp(self):
