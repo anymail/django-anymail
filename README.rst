@@ -201,7 +201,7 @@ Thanks
 ------
 
 Anymail wouldn't exist without the work of many code
-`contributors <https://github.com/anymail/django-anymail/graphs/contributors>`_
+`contributors <https://github.com/anymail/django-anymail/graphs/contributors?from=2016-02-26>`_
 and countless others who have taken time to track down bugs, report issues and
 participate in discussions. Thank you!
 
@@ -219,10 +219,13 @@ for their financial support.
       <p>
       <img alt src="https://avatars.githubusercontent.com/u/228706481?s=100&amp;v=4" width="50" valign="middle"
         >&nbsp;<a href="https://github.com/mailtrap" rel="nofollow"><strong>Mailtrap</strong></a>
+      &emsp;
+      <img alt src="https://avatars.githubusercontent.com/u/1772890?s=100&amp;v=4" width="50" valign="middle"
+        >&nbsp;<a href="https://github.com/codingjoe" rel="nofollow"><strong>Johannes Maron</strong></a>
       </p>
 
       <p>Past sponsors:
-      <img alt src="https://avatars.githubusercontent.com/u/98474690?s=60&v=4" width="30" valign="middle"
+      <img alt src="https://avatars.githubusercontent.com/u/98474690?s=60&amp;v=4" width="30" valign="middle"
         >&nbsp;<a href="https://github.com/ecosyste-ms" rel="nofollow">Ecosystems</a>
       </p>
 
