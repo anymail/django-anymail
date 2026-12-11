@@ -2,6 +2,10 @@ name: integration-test
 
 on:
   pull_request:
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "**/*.rst"
   push:
     branches: ["main", "v[0-9]*"]
     tags: ["v[0-9]*"]
