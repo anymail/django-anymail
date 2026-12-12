@@ -118,9 +118,10 @@ Tracker = "https://github.com/anymail/django-anymail/issues"
 
 [tool.hatch.build]
 packages = ["anymail"]
-# Hatch automatically includes pyproject.toml, LICENSE, and hatch_build.py.
-# Help it find the dynamic readme source (otherwise wheel will only build with
-# `hatch build`, not with `python -m build`):
+
+[tool.hatch.build.targets.sdist]
+# Include the dynamic readme source so wheels built from the sdist can run the
+# custom metadata hook on it.
 force-include = {"README.rst" = "README.rst"}
 
 [tool.hatch.metadata.hooks.custom]

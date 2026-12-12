@@ -37,6 +37,10 @@ Fixes
   fields like ``from_email`` and ``to``, matching Django's own behavior since Django
   6.0. (Thanks to `@francoisfreitag`_ for the report and fix.)
 
+* Stop installing Anymail's ``README.rst`` in the ``site-packages`` root. (Thanks to
+  `@eduardoj`_ for the report.)
+
+
 v15.3
 -----
 
@@ -2114,6 +2118,7 @@ Features
 .. _@dominik-lekse: https://github.com/dominik-lekse
 .. _@dshunfen: https://github.com/dshunfen
 .. _@Ecno92: https://github.com/Ecno92
+.. _@eduardoj: https://github.com/eduardoj
 .. _@erikdrums: https://github.com/erikdrums
 .. _@ewingrj: https://github.com/ewingrj
 .. _@fdemmer: https://github.com/fdemmer
