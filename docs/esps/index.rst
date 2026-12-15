@@ -66,6 +66,10 @@ The table below summarizes the Anymail features supported for each ESP.
     The ESP supports tracking, but Anymail can't enable/disable it
     for individual messages. See the ESP detail page for more information.
 
+.. [#smtp-support]
+    The SMTP backend is part of Anymail. It has no external ESP account or
+    live integration tests.
+
 Trying to choose an ESP? Please **don't** start with the feature checklist. It's far
 more important to consider things like an ESP's deliverability stats, latency, uptime,
 and support for developers. The *number* of extra features an ESP offers is almost

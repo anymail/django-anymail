@@ -24,6 +24,21 @@ or you'd like to use different ESPs for particular messages,
 there are ways to use :ref:`multiple email backends <multiple-backends>`.
 
 
+.. _sending-smtp:
+
+SMTP backend
+------------
+
+Set the backend and its options in :setting:`MAILERS`. Use the backend path
+``anymail.backends.smtp.EmailBackend``.
+
+The backend uses Django's SMTP backend to send the message. Unlike Django's
+backend, it also sends the :ref:`pre-send <pre-send-signal>` and
+:ref:`post-send <post-send-signal>` signals. It sets
+:attr:`~anymail.message.AnymailMessage.anymail_status` for each recipient,
+including rejected recipients.
+
+
 .. _sending-html:
 
 HTML email
