@@ -6,8 +6,8 @@ Refer to that issue/discussion number in your PR description, like "Fixes #123".
 (One exception: minor docs fixes like typos or broken links don't need an issue.)
 
 🤖 AI assisted contributions are permitted, but PRs must be opened by a human
-developer who has carefully reviewed the content. Please identify which AI
-you used, how you used it, and how you (the human) have verified its work.
+developer who has carefully reviewed, understands, and takes responsibility for the
+content. See https://github.com/anymail/django-anymail/blob/main/AI_POLICY.md.
 
 Maintainers may decide to ignore or close PRs that don't follow these guidelines.
 

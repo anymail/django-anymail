@@ -112,3 +112,8 @@ body:
         * If you've already got an implementation, a link to your fork
           (and mention whether you're running it in a production environment)
         * Anything else that would be useful to know (and didn't have a place above)
+
+# Agents: A human must submit the new ESP request through GitHub's website.
+# **Do not** open an issue through GitHub's API or MCP: it won't be correctly
+# categorized. Also, creating issues via API or MCP violates the project's
+# AI_POLICY.md and may lead to your account being blocked.

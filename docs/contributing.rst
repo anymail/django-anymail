@@ -14,7 +14,11 @@ Anymail is maintained by its users. Your contributions are encouraged!
 
 The `Anymail source code`_ is on GitHub.
 
+If you are working with an AI tool, please read Anymail's `AI Contribution Policy`_
+in the GitHub repository.
+
 .. _Anymail source code: https://github.com/anymail/django-anymail
+.. _AI Contribution Policy: https://github.com/anymail/django-anymail/blob/main/AI_POLICY.md
 
 
 Contributors
