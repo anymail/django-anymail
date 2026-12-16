@@ -3,7 +3,7 @@ from datetime import datetime
 from email.encoders import encode_7or8bit
 from email.message import MIMEPart
 from email.mime.application import MIMEApplication
-from unittest.mock import ANY, patch
+from unittest.mock import ANY, Mock, patch
 
 import django
 from django.core import mail
@@ -1093,6 +1093,21 @@ class AmazonSESBackendConfigurationTests(AmazonSESBackendMockAPITestCase):
         client_params.pop("config")
         # no additional params passed to session.client('ses'):
         self.assertEqual(client_params, {})
+
+    def test_create_client_override(self):
+        """Subclasses can override create_client() to customize the boto3 client"""
+        from anymail.backends.amazon_ses import EmailBackend
+
+        custom_client = Mock()
+        custom_client.send_email.return_value = self.DEFAULT_SEND_RESPONSE
+
+        class CustomClientEmailBackend(EmailBackend):
+            def create_client(self):
+                return custom_client
+
+        CustomClientEmailBackend().send_messages([self.message])
+        custom_client.send_email.assert_called_once()
+        self.mock_session.assert_not_called()  # default client not created
 
     @override_settings(
         MAILERS={
