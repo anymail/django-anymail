@@ -59,9 +59,7 @@ class EmailBackend(AnymailBaseBackend):
         if self.client:
             return False  # already exists
         try:
-            self.client = boto3.session.Session(**self.session_params).client(
-                "sesv2", **self.client_params
-            )
+            self.client = self.create_client()
         except Exception:
             if not self.fail_silently:
                 raise
@@ -89,6 +87,17 @@ class EmailBackend(AnymailBaseBackend):
                     class_name=class_name
                 )
             )
+
+    def create_client(self):
+        """
+        Create the boto3 SESv2 client used by this instance of the backend.
+
+        Subclasses can override this to customize the client. The backend
+        will call the client's close() method when its connection is closed.
+        """
+        return boto3.session.Session(**self.session_params).client(
+            "sesv2", **self.client_params
+        )
 
     def build_message_payload(self, message, defaults):
         if getattr(message, "template_id", UNSET) is not UNSET:

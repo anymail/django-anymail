@@ -30,6 +30,12 @@ vNext
 
 *Unreleased changes*
 
+Features
+~~~~~~~~
+
+* **Amazon SES:** Add a ``create_client()`` method to the ``EmailBackend``, which
+  subclasses can override to customize the boto3 client used for sending.
+
 Fixes
 ~~~~~
 
