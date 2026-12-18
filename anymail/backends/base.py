@@ -332,8 +332,6 @@ class BasePayload:
         ("merge_global_data", merge_dicts_shallow, force_non_lazy_dict),
         ("merge_headers", None, None),
         ("merge_metadata", merge_dicts_one_level, force_non_lazy_dict),
-        # No settings defaults for idempotency_key: a key shared by every send
-        # would make the ESP reject (or silently skip) all but the first.
         ("idempotency_key", None, force_non_lazy),
         ("esp_extra", merge_dicts_deep, force_non_lazy_dict),
     )
