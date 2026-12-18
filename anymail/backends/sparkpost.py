@@ -314,6 +314,13 @@ class SparkPostPayload(RequestsPayload):
                 {field: "{{%s}}" % header_var(field) for field in merge_header_fields}
             )
 
+    def set_idempotency_key(self, idempotency_key):
+        # https://developers.sparkpost.com/api/transmissions/#header-idempotent-requests
+        # (This is an HTTP request header, not an email header.)
+        if idempotency_key:
+            # str() allows uuid.UUID keys
+            self.headers["Idempotency-Key"] = str(idempotency_key)
+
     def set_send_at(self, send_at):
         try:
             start_time = send_at.replace(microsecond=0).isoformat()

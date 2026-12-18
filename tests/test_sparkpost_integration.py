@@ -1,5 +1,6 @@
 import os
 import unittest
+import uuid
 from datetime import datetime, timedelta
 from email.utils import formataddr
 
@@ -163,6 +164,21 @@ class SparkPostBackendIntegrationTests(AnymailTestMixin, SimpleTestCase):
         self.assertEqual(
             recipient_status["to1@test.sink.sparkpostmail.com"].status, "queued"
         )
+
+    def test_idempotency_key(self):
+        # Simulate retrying a send (e.g., after a timeout) with the same key:
+        # SparkPost should replay the original response rather than send again.
+        self.message.idempotency_key = str(uuid.uuid4())
+        self.message.send()
+        first_status = self.message.anymail_status
+        self.assertNotIn("X-Idempotent-Replayed", first_status.esp_response.headers)
+
+        self.message.send()
+        retry_status = self.message.anymail_status
+        self.assertEqual(
+            retry_status.esp_response.headers.get("X-Idempotent-Replayed"), "true"
+        )
+        self.assertEqual(retry_status.message_id, first_status.message_id)
 
     @override_settings(
         MAILERS={

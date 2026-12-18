@@ -199,6 +199,29 @@ Limitations and quirks
   (SparkPost's "recipient tags" are not available for tagging *messages*.
   They're associated with individual *addresses* in stored recipient lists.)
 
+.. _sparkpost-idempotency-key:
+
+**Idempotency keys**
+  Anymail sends :attr:`~anymail.message.AnymailMessage.idempotency_key` as SparkPost's
+  ``Idempotency-Key`` API header (see SparkPost's `idempotent requests`_ docs).
+  Keys must be 1--255 letters, digits, ``.``, ``_`` or ``-``, and SparkPost remembers
+  them for 24 hours (or until 24 hours after a scheduled
+  :attr:`~anymail.message.AnymailMessage.send_at`).
+
+  A retry that matches an earlier send isn't sent again: SparkPost returns the
+  original response, so :attr:`~anymail.message.AnymailMessage.anymail_status`
+  shows the original transmission id. Other outcomes raise
+  :exc:`~anymail.exceptions.AnymailAPIError`:
+
+  * HTTP 409, code 1601: the original send is still processing. Retry after a short delay.
+  * HTTP 409, code 1600: the key was used with a *different* message. Retrying won't help.
+  * HTTP 400, code 1602: the key is invalid.
+
+  .. versionadded:: vNext
+
+  .. _idempotent requests:
+     https://developers.sparkpost.com/api/transmissions/#header-idempotent-requests
+
 **AMP for Email**
   SparkPost supports sending AMPHTML email content. To include it, use
   ``message.attach_alternative("...AMPHTML content...", "text/x-amp-html")``

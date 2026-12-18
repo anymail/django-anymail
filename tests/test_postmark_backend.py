@@ -385,6 +385,12 @@ class PostmarkBackendAnymailFeatureTests(PostmarkBackendMockAPITestCase):
         with self.assertRaisesMessage(AnymailUnsupportedFeature, "send_at"):
             self.message.send()
 
+    def test_idempotency_key(self):
+        # Postmark doesn't support idempotency keys
+        self.message.idempotency_key = "order-12345.receipt"
+        with self.assertRaisesMessage(AnymailUnsupportedFeature, "idempotency_key"):
+            self.message.send()
+
     def test_tags(self):
         self.message.tags = ["receipt"]
         self.message.send()

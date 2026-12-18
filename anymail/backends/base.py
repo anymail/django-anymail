@@ -332,6 +332,9 @@ class BasePayload:
         ("merge_global_data", merge_dicts_shallow, force_non_lazy_dict),
         ("merge_headers", None, None),
         ("merge_metadata", merge_dicts_one_level, force_non_lazy_dict),
+        # No settings defaults for idempotency_key: a key shared by every send
+        # would make the ESP reject (or silently skip) all but the first.
+        ("idempotency_key", None, force_non_lazy),
         ("esp_extra", merge_dicts_deep, force_non_lazy_dict),
     )
     esp_message_attrs = ()  # subclasses can override
@@ -665,6 +668,12 @@ class BasePayload:
 
     def set_merge_metadata(self, merge_metadata):
         self.unsupported_feature("merge_metadata")
+
+    def set_idempotency_key(self, idempotency_key):
+        # A blank key (None or "") means "no key", so callers can set
+        # the attribute unconditionally without breaking other ESPs.
+        if idempotency_key:
+            self.unsupported_feature("idempotency_key")
 
     # ESP-specific payload construction
     def set_esp_extra(self, extra):
