@@ -6,6 +6,7 @@ from django.test import SimpleTestCase
 from django.utils.functional import Promise
 from django.utils.translation import gettext_lazy
 
+from anymail.backends.base import BasePayload
 from anymail.backends.test import EmailBackend as TestBackend, TestPayload
 from anymail.exceptions import (
     AnymailConfigurationError,
@@ -190,6 +191,52 @@ class UnsupportedFeatureTests(TestBackendTestCase):
         """Setting prevents exception"""
         self.message.attach_alternative(b"FAKE_MP3_DATA", "audio/mpeg")
         self.message.send()  # should not raise exception
+
+
+class IdempotencyKeyTests(TestBackendTestCase):
+    """Tests base handling for ESPs that don't support idempotency_key"""
+
+    class NoIdempotencyKeyPayload(TestPayload):
+        # Use the BasePayload implementation (unsupported feature)
+        set_idempotency_key = BasePayload.set_idempotency_key
+
+    def setUp(self):
+        super().setUp()
+        self.connection = TestBackend(payload_class=self.NoIdempotencyKeyPayload)
+
+    def test_unsupported(self):
+        self.message.idempotency_key = "order-12345.receipt"
+        with self.assertRaisesMessage(
+            AnymailUnsupportedFeature, "does not support idempotency_key"
+        ):
+            self.connection.send_messages([self.message])
+
+    def test_blank_key_is_not_unsupported(self):
+        # So code can set idempotency_key unconditionally
+        for blank in [None, ""]:
+            with self.subTest(idempotency_key=blank):
+                self.message.idempotency_key = blank
+                self.connection.send_messages([self.message])  # no exception
+
+    @override_settings(ANYMAIL={"IGNORE_UNSUPPORTED_FEATURES": True})
+    def test_ignore_unsupported_features(self):
+        connection = TestBackend(payload_class=self.NoIdempotencyKeyPayload)
+        self.message.idempotency_key = "order-12345.receipt"
+        connection.send_messages([self.message])  # no exception
+        self.assertNotIn("idempotency_key", self.get_send_params())
+
+    def test_test_backend_records_key(self):
+        self.message.idempotency_key = "order-12345.receipt"
+        self.message.send()
+        self.assertEqual(
+            self.get_send_params()["idempotency_key"], "order-12345.receipt"
+        )
+
+    @override_settings(ANYMAIL={"SEND_DEFAULTS": {"idempotency_key": "shared-key"}})
+    def test_send_defaults_not_applied(self):
+        # A single default key would be shared by every send
+        self.message.send()
+        self.assertNotIn("idempotency_key", self.get_send_params())
 
 
 class SendDefaultsTests(TestBackendTestCase):

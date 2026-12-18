@@ -1,4 +1,5 @@
 import json
+import uuid
 from datetime import date, datetime, timezone
 from decimal import Decimal
 
@@ -461,6 +462,39 @@ class SparkPostBackendAnymailFeatureTests(SparkPostBackendMockAPITestCase):
             data = self.get_api_call_json()
             self.assertEqual(data["options"]["start_time"], "2022-10-13T18:02:00-11:30")
 
+    def test_idempotency_key(self):
+        self.message.idempotency_key = "order-12345.receipt"
+        self.message.send()
+        headers = self.get_api_call_headers()
+        self.assertEqual(headers["Idempotency-Key"], "order-12345.receipt")
+        # It's an API request header, not an email header:
+        data = self.get_api_call_json()
+        self.assertNotIn("headers", data["content"])
+
+    def test_idempotency_key_uuid(self):
+        key = uuid.UUID("12345678-1234-5678-1234-567812345678")
+        self.message.idempotency_key = key
+        self.message.send()
+        headers = self.get_api_call_headers()
+        self.assertEqual(
+            headers["Idempotency-Key"], "12345678-1234-5678-1234-567812345678"
+        )
+
+    def test_blank_idempotency_key_omitted(self):
+        for blank in [None, ""]:
+            with self.subTest(idempotency_key=blank):
+                self.message.idempotency_key = blank
+                self.message.send()
+                headers = self.get_api_call_headers()
+                self.assertNotIn("Idempotency-Key", headers)
+
+    @override_settings(ANYMAIL_SEND_DEFAULTS={"idempotency_key": "shared-key"})
+    def test_idempotency_key_ignores_send_defaults(self):
+        # A single default key would be reused for every send
+        self.message.send()
+        headers = self.get_api_call_headers()
+        self.assertNotIn("Idempotency-Key", headers)
+
     def test_tags(self):
         self.message.tags = ["receipt"]
         self.message.send()
@@ -671,6 +705,8 @@ class SparkPostBackendAnymailFeatureTests(SparkPostBackendMockAPITestCase):
         that your ESP account settings apply by default.
         """
         self.message.send()
+        headers = self.get_api_call_headers()
+        self.assertNotIn("Idempotency-Key", headers)
         data = self.get_api_call_json()
         self.assertNotIn("campaign_id", data)
         self.assertNotIn("metadata", data)

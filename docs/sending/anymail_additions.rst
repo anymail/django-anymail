@@ -273,6 +273,35 @@ an :ref:`unsupported feature <unsupported-features>` error.
 
         The sent message will be held for delivery by your ESP -- not locally by Anymail.
 
+    .. attribute:: idempotency_key
+
+        .. versionadded:: vNext
+
+        If your ESP supports it, set this to a `str` identifying the send. A retry
+        with the same key won't send a duplicate. This makes it safe to
+        :ref:`retry after errors <transient-errors>` like network timeouts,
+        where the ESP may have accepted the message anyway.
+
+        .. code-block:: python
+
+            message.idempotency_key = f"order-{order.id}.receipt"
+
+        * **Use the same key for every retry of a send.** Derive it from something
+          stable, like a database or task id---not a new :func:`uuid.uuid4` per attempt.
+        * **Use a different key for each distinct send.** Reusing a key with a
+          different message makes the ESP reject it (and every retry). Reusing it
+          with an identical message may silently send nothing.
+        * **Retries must send exactly the same message.** If the content changes
+          between attempts (e.g., it includes the current time), the ESP rejects the retry.
+
+        ESPs remember keys for a limited time and may restrict their format: see your
+        :ref:`ESP's docs <supported-esps>`. Letters, digits, ``.``, ``_`` and ``-``
+        (including UUIDs) are the most portable.
+
+        :attr:`!idempotency_key` can't be set in :ref:`global send defaults <send-defaults>`.
+        A blank key (`None` or ``""``) is ignored; a non-blank key with an ESP that
+        doesn't support it raises an :ref:`unsupported feature <unsupported-features>` error.
+
 
     .. attribute:: esp_extra
 

@@ -156,6 +156,9 @@ class TestPayload(BasePayload):
     def set_merge_global_data(self, merge_global_data):
         self.params["merge_global_data"] = merge_global_data
 
+    def set_idempotency_key(self, idempotency_key):
+        self.params["idempotency_key"] = idempotency_key
+
     def set_esp_extra(self, extra):
         # Merge extra into params
         self.params.update(extra)
